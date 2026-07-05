@@ -1,0 +1,103 @@
+@import "tailwindcss";
+
+:root {
+  --background: 225 13% 6%;
+  --foreground: 220 18% 96%;
+  --muted: 221 9% 62%;
+  --card: 225 12% 10%;
+  --card-strong: 225 12% 13%;
+  --border: 225 10% 21%;
+  --accent: 235 86% 65%;
+  --accent-2: 199 89% 58%;
+  --success: 146 69% 49%;
+  --warning: 39 92% 58%;
+  --danger: 352 86% 62%;
+  --radius: 24px;
+  --blur: 22px;
+  --shadow-soft: 0 24px 80px rgb(0 0 0 / 0.38);
+  --shadow-glow: 0 0 52px hsl(var(--accent) / 0.25);
+}
+
+@theme inline {
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+  --color-muted: hsl(var(--muted));
+  --color-card: hsl(var(--card));
+  --color-card-strong: hsl(var(--card-strong));
+  --color-border: hsl(var(--border));
+  --color-accent: hsl(var(--accent));
+  --color-accent-2: hsl(var(--accent-2));
+  --color-success: hsl(var(--success));
+  --color-warning: hsl(var(--warning));
+  --color-danger: hsl(var(--danger));
+  --font-sans: var(--font-geist-sans);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  color-scheme: dark;
+}
+
+body {
+  min-height: 100vh;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 12% -8%, rgb(88 101 242 / 0.16), transparent 30%),
+    radial-gradient(circle at 92% 4%, rgb(35 165 90 / 0.08), transparent 24%),
+    linear-gradient(135deg, #07080c 0%, #101116 48%, #090b10 100%);
+  color: hsl(var(--foreground));
+  font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+::selection {
+  background: hsl(var(--accent) / 0.42);
+}
+
+::-webkit-scrollbar {
+  height: 10px;
+  width: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--border));
+  border: 3px solid transparent;
+  border-radius: 999px;
+  background-clip: content-box;
+}
+
+.glass {
+  border: 1px solid hsl(var(--border) / 0.78);
+  background:
+    linear-gradient(180deg, rgb(255 255 255 / 0.052), rgb(255 255 255 / 0.022)),
+    hsl(var(--card) / 0.8);
+  box-shadow: var(--shadow-soft);
+  backdrop-filter: blur(var(--blur));
+}
+
+.animated-gradient {
+  background: linear-gradient(115deg, #5865f2, #23a55a, #00a8fc, #5865f2);
+  background-size: 240% 240%;
+  animation: gradient-shift 11s ease infinite;
+}
+
+@keyframes gradient-shift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
